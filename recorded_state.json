@@ -19,11 +19,6 @@
     "live_str": "0.98/0.96/0.88",
     "updated_at": "2026-12-06T21:30:39.736706"
   },
-  "3041610": {
-    "state": "unqualifying",
-    "live_str": "0.86/0.87/1.00",
-    "updated_at": "2026-12-06T21:15:34.338736"
-  },
   "3066958": {
     "state": "qualifying",
     "live_str": "0.89/0.90/1.04",
@@ -168,11 +163,6 @@
     "state": "qualifying",
     "live_str": "0.88/0.87/0.92",
     "updated_at": "2026-12-06T23:15:29.948925"
-  },
-  "3050670": {
-    "state": "qualifying",
-    "live_str": "0.88/0.92/1.11",
-    "updated_at": "2026-12-06T21:15:34.338736"
   },
   "3120426": {
     "state": "unqualifying",
@@ -462,7 +452,7 @@
   "3001900": {
     "state": "qualifying",
     "live_str": "0.92/0.97/0.90",
-    "updated_at": "2026-12-07T21:15:32.172379"
+    "updated_at": "2026-12-07T21:30:38.463895"
   },
   "3044463": {
     "state": "unqualifying",
@@ -471,8 +461,8 @@
   },
   "3001903": {
     "state": "qualifying",
-    "live_str": "0.98/0.92/0.89",
-    "updated_at": "2026-12-07T21:15:32.172379"
+    "live_str": "0.97/0.92/0.89",
+    "updated_at": "2026-12-07T21:30:38.463895"
   },
   "3041608": {
     "state": "unqualifying",
@@ -492,7 +482,7 @@
   "3120788": {
     "state": "qualifying",
     "live_str": "0.70/0.98/0.94",
-    "updated_at": "2026-12-07T21:15:32.172379"
+    "updated_at": "2026-12-07T21:30:38.463895"
   },
   "3051427": {
     "state": "unqualifying",
@@ -510,9 +500,9 @@
     "updated_at": "2026-12-07T20:45:32.767569"
   },
   "3120753": {
-    "state": "unqualifying",
-    "live_str": "0.89/0.93/0.91",
-    "updated_at": "2026-12-07T20:30:41.457315"
+    "state": "qualifying",
+    "live_str": "0.90/0.94/0.88",
+    "updated_at": "2026-12-07T21:30:38.463895"
   },
   "3014630": {
     "state": "unqualifying",
@@ -543,5 +533,10 @@
     "state": "unqualifying",
     "live_str": "0.99/0.95/0.93",
     "updated_at": "2026-12-07T21:00:48.049879"
+  },
+  "3001905": {
+    "state": "qualifying",
+    "live_str": "1.08/0.93/0.84",
+    "updated_at": "2026-12-07T21:30:38.463895"
   }
 }
