@@ -157,7 +157,7 @@
   "3123581": {
     "state": "qualifying",
     "live_str": "0.93/0.87/0.91",
-    "updated_at": "2026-12-17T19:00:50.126250"
+    "updated_at": "2026-12-17T19:15:36.914936"
   },
   "3123693": {
     "state": "unqualifying",
@@ -168,21 +168,6 @@
     "state": "unqualifying",
     "live_str": "1.00/0.97/0.88",
     "updated_at": "2026-12-16T23:15:36.464510"
-  },
-  "3123691": {
-    "state": "unqualifying",
-    "live_str": "0.91/0.83/0.90",
-    "updated_at": "2026-12-16T19:15:32.171200"
-  },
-  "3123659": {
-    "state": "unqualifying",
-    "live_str": "0.88/0.94/0.87",
-    "updated_at": "2026-12-16T19:15:32.171200"
-  },
-  "3110171": {
-    "state": "unqualifying",
-    "live_str": "0.86/0.98/0.92",
-    "updated_at": "2026-12-16T19:15:32.171200"
   },
   "3123699": {
     "state": "unqualifying",
@@ -287,7 +272,7 @@
   "3085332": {
     "state": "qualifying",
     "live_str": "0.89/0.89/0.95",
-    "updated_at": "2026-12-17T19:00:50.126250"
+    "updated_at": "2026-12-17T19:15:36.914936"
   },
   "3093750": {
     "state": "unqualifying",
@@ -297,7 +282,7 @@
   "3123713": {
     "state": "qualifying",
     "live_str": "0.92/0.83/0.98",
-    "updated_at": "2026-12-17T19:00:50.126250"
+    "updated_at": "2026-12-17T19:15:36.914936"
   },
   "3093752": {
     "state": "unqualifying",
@@ -312,7 +297,7 @@
   "3065066": {
     "state": "qualifying",
     "live_str": "0.91/0.87/0.94",
-    "updated_at": "2026-12-17T19:00:50.126250"
+    "updated_at": "2026-12-17T19:15:36.914936"
   },
   "3074584": {
     "state": "unqualifying",
@@ -326,8 +311,8 @@
   },
   "3110167": {
     "state": "qualifying",
-    "live_str": "0.71/0.88/0.92",
-    "updated_at": "2026-12-17T19:00:50.126250"
+    "live_str": "0.72/0.88/0.91",
+    "updated_at": "2026-12-17T19:15:36.914936"
   },
   "3117678": {
     "state": "unqualifying",
@@ -342,6 +327,6 @@
   "3120266": {
     "state": "qualifying",
     "live_str": "0.96/0.86/0.90",
-    "updated_at": "2026-12-17T19:00:50.126250"
+    "updated_at": "2026-12-17T19:15:36.914936"
   }
 }
