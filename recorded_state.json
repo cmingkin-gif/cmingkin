@@ -4,16 +4,6 @@
     "live_str": "0.92/0.93/1.05",
     "updated_at": "2026-12-26T20:45:37.033458"
   },
-  "3037198": {
-    "state": "unqualifying",
-    "live_str": "0.94/0.97/0.94",
-    "updated_at": "2026-12-26T18:45:38.974909"
-  },
-  "3047614": {
-    "state": "unqualifying",
-    "live_str": "0.90/0.94/0.94",
-    "updated_at": "2026-12-26T18:45:38.974909"
-  },
   "3028487": {
     "state": "unqualifying",
     "live_str": "0.95/0.96/0.94",
@@ -78,16 +68,6 @@
     "state": "unqualifying",
     "live_str": "0.88/1.10/1.06",
     "updated_at": "2026-12-26T20:15:38.065813"
-  },
-  "3021257": {
-    "state": "unqualifying",
-    "live_str": "0.91/1.04/0.90",
-    "updated_at": "2026-12-26T18:45:38.974909"
-  },
-  "3045291": {
-    "state": "unqualifying",
-    "live_str": "0.94/0.96/0.90",
-    "updated_at": "2026-12-26T18:45:38.974909"
   },
   "3028496": {
     "state": "unqualifying",
@@ -261,8 +241,8 @@
   },
   "3045691": {
     "state": "qualifying",
-    "live_str": "0.93/0.95/0.87",
-    "updated_at": "2026-12-27T18:30:57.235891"
+    "live_str": "0.93/0.95/0.85",
+    "updated_at": "2026-12-27T18:45:45.447239"
   },
   "3132800": {
     "state": "qualifying",
@@ -307,7 +287,7 @@
   "3102772": {
     "state": "qualifying",
     "live_str": "0.87/0.95/0.90",
-    "updated_at": "2026-12-27T18:30:57.235891"
+    "updated_at": "2026-12-27T18:45:45.447239"
   },
   "3080629": {
     "state": "unqualifying",
@@ -347,16 +327,16 @@
   "3009069": {
     "state": "qualifying",
     "live_str": "0.85/0.91/0.92",
-    "updated_at": "2026-12-27T18:30:57.235891"
+    "updated_at": "2026-12-27T18:45:45.447239"
   },
   "3100589": {
     "state": "qualifying",
-    "live_str": "0.95/0.87/0.95",
-    "updated_at": "2026-12-27T18:30:57.235891"
+    "live_str": "0.95/0.87/0.96",
+    "updated_at": "2026-12-27T18:45:45.447239"
   },
   "3047617": {
-    "state": "qualifying",
-    "live_str": "0.90/0.94/0.95",
-    "updated_at": "2026-12-27T18:30:57.235891"
+    "state": "unqualifying",
+    "live_str": "0.90/0.94/0.96",
+    "updated_at": "2026-12-27T18:45:45.447239"
   }
 }
