@@ -140,9 +140,9 @@
     "updated_at": "2026-12-28T00:15:37.715454"
   },
   "3133268": {
-    "state": "unqualifying",
-    "live_str": "0.91/0.90/0.93",
-    "updated_at": "2026-12-27T22:45:33.817503"
+    "state": "qualifying",
+    "live_str": "0.87/0.87/1.17",
+    "updated_at": "2026-12-28T03:01:07.176266"
   },
   "3100583": {
     "state": "qualifying",
