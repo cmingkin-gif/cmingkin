@@ -77,7 +77,7 @@
   "3126393": {
     "state": "qualifying",
     "live_str": "0.60/0.77/0.97",
-    "updated_at": "2026-12-29T22:30:45.498855"
+    "updated_at": "2026-12-29T22:45:39.125969"
   },
   "3098576": {
     "state": "qualifying",
@@ -85,9 +85,9 @@
     "updated_at": "2026-12-29T22:15:39.902236"
   },
   "3048598": {
-    "state": "unqualifying",
-    "live_str": "0.95/0.92/0.87",
-    "updated_at": "2026-12-29T12:30:46.613695"
+    "state": "qualifying",
+    "live_str": "0.90/1.02/1.08",
+    "updated_at": "2026-12-29T22:45:39.125969"
   },
   "3118159": {
     "state": "unqualifying",
@@ -117,7 +117,7 @@
   "3126377": {
     "state": "qualifying",
     "live_str": "1.04/1.00/0.79",
-    "updated_at": "2026-12-29T22:30:45.498855"
+    "updated_at": "2026-12-29T22:45:39.125969"
   },
   "3127603": {
     "state": "qualifying",
@@ -127,7 +127,7 @@
   "3126371": {
     "state": "qualifying",
     "live_str": "0.82/1.02/0.88",
-    "updated_at": "2026-12-29T22:30:45.498855"
+    "updated_at": "2026-12-29T22:45:39.125969"
   },
   "3098797": {
     "state": "qualifying",
