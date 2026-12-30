@@ -105,9 +105,9 @@
     "updated_at": "2026-12-30T16:30:55.975884"
   },
   "3077027": {
-    "state": "qualifying",
-    "live_str": "0.98/0.90/0.93",
-    "updated_at": "2026-12-31T00:30:48.518894"
+    "state": "unqualifying",
+    "live_str": "0.99/0.89/0.93",
+    "updated_at": "2026-12-31T00:45:39.638671"
   },
   "3127601": {
     "state": "qualifying",
