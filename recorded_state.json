@@ -1,9 +1,4 @@
 {
-  "3056816": {
-    "state": "unqualifying",
-    "live_str": "0.95/0.86/1.05",
-    "updated_at": "2026-12-30T23:15:38.715233"
-  },
   "3077027": {
     "state": "unqualifying",
     "live_str": "0.99/0.89/0.93",
@@ -13,21 +8,6 @@
     "state": "unqualifying",
     "live_str": "0.92/0.96/0.94",
     "updated_at": "2026-12-31T11:15:38.280717"
-  },
-  "3023877": {
-    "state": "unqualifying",
-    "live_str": "0.95/0.92/1.00",
-    "updated_at": "2026-12-30T23:15:38.715233"
-  },
-  "3127427": {
-    "state": "unqualifying",
-    "live_str": "0.94/0.95/0.91",
-    "updated_at": "2026-12-30T23:30:46.218903"
-  },
-  "3118161": {
-    "state": "unqualifying",
-    "live_str": "0.89/0.92/1.02",
-    "updated_at": "2026-12-30T23:30:46.218903"
   },
   "3133867": {
     "state": "unqualifying",
