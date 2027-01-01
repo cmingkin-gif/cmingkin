@@ -19,7 +19,7 @@ import urllib3
 
 urllib3.disable_warnings()
 
-# ⚡ 自動載入或安裝簡轉繁套件 (無須手動改 yml / requirements.txt)
+# ⚡ 自動載入或安裝簡轉繁套件 (作最後字形兜底)
 def init_opencc():
     try:
         from opencc import OpenCC
@@ -64,6 +64,11 @@ TIME_EXTRACT_RE = re.compile(r'(\d{2}:\d{2})')
 SCORE_RE = re.compile(r'\d+\s*-\s*\d+')
 TR_ID_RE = re.compile(r'^tr1_')
 FINISHED_KEYWORDS = ("完", "推", "消", "斬", "斩", "斷", "断", "待", "異", "异", "FT", "End")
+
+# ⚡ 從賠率 JS 檔提取香港繁體/粵語隊名用
+HOME_F_RE = re.compile(r'var\s+hometeam_f\s*=\s*"([^"]+)"')
+AWAY_F_RE = re.compile(r'var\s+guestteam_f\s*=\s*"([^"]+)"')
+LEAGUE_F_RE = re.compile(r'var\s+matchname_f\s*=\s*"([^"]+)"')
 
 def create_robust_session():
     s = requests.Session()
@@ -126,7 +131,7 @@ def cleanup_old_records(current_time):
     expired_ids = [m_id for m_id, data in recorded_matches.items() if current_time - data.get('updated_at', current_time) > timedelta(hours=24)]
     for m_id in expired_ids: del recorded_matches[m_id]
 
-def process_single_match(match_info):
+def process_single_match(match_info, page_used_cantonese=False):
     match_id = match_info['match_id']
     odds_url = f"https://1x2d.titan007.com/{match_id}.js?t={int(time.time()*1000)}"
     try:
@@ -135,7 +140,19 @@ def process_single_match(match_info):
         res.encoding = 'utf-8'
         js_text = res.text
     except Exception: return None
-        
+
+    # ⚡ 若主頁未能切換粵語，嘗試從賠率 JS 檔讀取內建的粵語繁體隊名
+    if not page_used_cantonese:
+        hf = HOME_F_RE.search(js_text)
+        af = AWAY_F_RE.search(js_text)
+        lf = LEAGUE_F_RE.search(js_text)
+        if hf and hf.group(1).strip():
+            match_info['home'] = to_trad(hf.group(1).strip())
+        if af and af.group(1).strip():
+            match_info['away'] = to_trad(af.group(1).strip())
+        if lf and lf.group(1).strip():
+            match_info['league'] = to_trad(lf.group(1).strip())
+
     game_data_match = GAME_ARRAY_RE.search(js_text)
     if not game_data_match: return None
     games = GAME_ITEM_RE.findall(game_data_match.group(1))
@@ -201,7 +218,7 @@ def process_single_match(match_info):
     except Exception: return None
 
 def fetch_main_page_html():
-    """專為 GitHub Actions 設計：最多自動重試 3 次，對抗跨國網絡偶發塞車"""
+    """專為 GitHub Actions 設計：最多自動重試 3 次，並自動切換為香港粵語隊名"""
     options = Options()
     options.page_load_strategy = 'eager'
     options.add_argument("--headless=new")
@@ -214,6 +231,7 @@ def fetch_main_page_html():
     options.add_argument("--ignore-certificate-errors")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--window-size=1920,1080")
+    options.add_argument("--lang=zh-HK")
     options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
     
     for attempt in range(1, 4):
@@ -235,10 +253,47 @@ def fetch_main_page_html():
             except Exception:
                 pass
 
+            # ⚡ 自動切換網頁至「粵語」模式（顯示正宗香港隊名）
+            switched_cantonese = False
+            try:
+                switched_info = driver.execute_script("""
+                    // 1. 檢查按鈕或連結文字為「粵語」/「粤语」
+                    var els = document.querySelectorAll('a, li, span, button, div, label, input');
+                    for (var i = 0; i < els.length; i++) {
+                        var txt = (els[i].innerText || els[i].value || '').trim();
+                        if (txt === '粵語' || txt === '粤语' || txt === '粵語版') {
+                            els[i].click();
+                            return 'clicked:' + txt;
+                        }
+                    }
+                    // 2. 檢查下拉選單 <select>
+                    var opts = document.querySelectorAll('select option');
+                    for (var j = 0; j < opts.length; j++) {
+                        var otxt = (opts[j].text || '').trim();
+                        if (otxt.indexOf('粵語') !== -1 || otxt.indexOf('粤语') !== -1) {
+                            opts[j].selected = true;
+                            opts[j].parentElement.dispatchEvent(new Event('change', { bubbles: true }));
+                            return 'selected:' + otxt;
+                        }
+                    }
+                    // 3. 嘗試呼叫球探網內建語言切換函式 (1 通常代表粵語/繁體)
+                    if (typeof SetLanguage === 'function') { SetLanguage(1); return 'SetLanguage(1)'; }
+                    if (typeof ChangeLang === 'function') { ChangeLang(1); return 'ChangeLang(1)'; }
+                    return '';
+                """)
+                if switched_info:
+                    switched_cantonese = True
+                    print(f"🇭🇰 已自動切換香港粵語譯名模式 ({switched_info})", flush=True)
+                    time.sleep(1.5)
+                else:
+                    print("ℹ️ 主頁未找到粵語切換按鈕，將改由賠率資料檔讀取粵語隊名。", flush=True)
+            except Exception as e:
+                print(f"⚠️ 切換粵語模式時發生小異常: {e}", flush=True)
+
             html = driver.page_source
             if html and "tr1_" in html:
                 print(f"✅ 第 {attempt} 次嘗試成功抓取賽事列表！", flush=True)
-                return html
+                return html, switched_cantonese
             else:
                 print(f"⚠️ 第 {attempt} 次嘗試未見賽事表格，準備重試...", flush=True)
         except Exception as e:
@@ -251,7 +306,7 @@ def fetch_main_page_html():
                     pass
         time.sleep(2)
         
-    return ""
+    return "", False
 
 def run_scraper_once():
     """單次執行邏輯，跑完即退出，交由外部排程控制"""
@@ -261,7 +316,7 @@ def run_scraper_once():
 
     print(f"\n🚀 [GitHub Actions 單次專用版] 啟動掃描... (執行時間: {current_scan_time.strftime('%Y-%m-%d %H:%M:%S')})", flush=True)
     
-    page_html = fetch_main_page_html()
+    page_html, page_used_cantonese = fetch_main_page_html()
     if not page_html:
         print("❌ 連續 3 次嘗試均無法獲取賽事列表，結束本次執行。", flush=True)
         return
@@ -279,7 +334,6 @@ def run_scraper_once():
             status_text = status_text.text.strip() if status_text else ""
             if any(k in status_text for k in FINISHED_KEYWORDS): continue
 
-            # --- 修正區塊開始（⚡ 簡轉繁處理）---
             home_node = tr.find(id=f"team1_{match_id}")
             home = to_trad(home_node.text.strip() if home_node else (tds[4].text.strip() if len(tds) > 4 else ""))
             
@@ -287,7 +341,6 @@ def run_scraper_once():
             away = to_trad(away_node.text.strip() if away_node else (tds[6].text.strip() if len(tds) > 6 else ""))
 
             league = to_trad(tds[1].text.strip() if len(tds) > 1 else "")
-            # --- 修正區塊結束 ---
             
             raw_match_time = (tr.find(id=f"mt_{match_id}").text.strip() if tr.find(id=f"mt_{match_id}") else (tds[2].text.strip() if len(tds)>2 else ""))
             
@@ -309,7 +362,7 @@ def run_scraper_once():
         
         results = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=45) as executor:
-            future_to_match = {executor.submit(process_single_match, info): info for info in match_infos}
+            future_to_match = {executor.submit(process_single_match, info, page_used_cantonese): info for info in match_infos}
             for future in concurrent.futures.as_completed(future_to_match, timeout=45):
                 res = future.result()
                 if res: results.append(res)
