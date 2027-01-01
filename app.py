@@ -14,8 +14,15 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import concurrent.futures
 import urllib3
+from opencc import OpenCC  # ⚡ 簡轉繁套件
 
 urllib3.disable_warnings()
+
+# ⚡ 初始化簡體轉香港繁體轉換器
+cc = OpenCC("s2hk")
+
+def to_trad(text):
+    return cc.convert(text) if text else ""
 
 # ⚡ 強制鎖定 Python 執行環境為香港時間 (UTC+8)
 os.environ["TZ"] = "Asia/Hong_Kong"
@@ -252,13 +259,15 @@ def run_scraper_once():
             status_text = status_text.text.strip() if status_text else ""
             if any(k in status_text for k in FINISHED_KEYWORDS): continue
 
-            # --- 修正區塊開始 ---
+            # --- 修正區塊開始（⚡ 簡轉繁處理）---
             # 優先嘗試透過 ID 抓取，如果失敗則從第 5 和第 7 個欄位 (tds[4] 與 tds[6]) 中直接獲取文字
             home_node = tr.find(id=f"team1_{match_id}")
-            home = home_node.text.strip() if home_node else (tds[4].text.strip() if len(tds) > 4 else "")
+            home = to_trad(home_node.text.strip() if home_node else (tds[4].text.strip() if len(tds) > 4 else ""))
             
             away_node = tr.find(id=f"team2_{match_id}")
-            away = away_node.text.strip() if away_node else (tds[6].text.strip() if len(tds) > 6 else "")
+            away = to_trad(away_node.text.strip() if away_node else (tds[6].text.strip() if len(tds) > 6 else ""))
+
+            league = to_trad(tds[1].text.strip() if len(tds) > 1 else "")
             # --- 修正區塊結束 ---
             
             raw_match_time = (tr.find(id=f"mt_{match_id}").text.strip() if tr.find(id=f"mt_{match_id}") else (tds[2].text.strip() if len(tds)>2 else ""))
@@ -275,7 +284,7 @@ def run_scraper_once():
 
             if match_dt + timedelta(minutes=115) < current_scan_time: continue
                 
-            match_infos.append({'match_id': match_id, 'league': tds[1].text.strip() if len(tds)>1 else "", 'time': formatted_time, 'match_dt': match_dt, 'home': home, 'away': away})
+            match_infos.append({'match_id': match_id, 'league': league, 'time': formatted_time, 'match_dt': match_dt, 'home': home, 'away': away})
             
         print(f"🗑️ 過濾後剩餘 {len(match_infos)} 場進行 45 併發掃描...", flush=True)
         
