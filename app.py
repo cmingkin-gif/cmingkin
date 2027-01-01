@@ -1,3 +1,5 @@
+import sys
+import subprocess
 import time
 import re
 import os
@@ -14,15 +16,33 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import concurrent.futures
 import urllib3
-from opencc import OpenCC  # ⚡ 簡轉繁套件
 
 urllib3.disable_warnings()
 
-# ⚡ 初始化簡體轉香港繁體轉換器
-cc = OpenCC("s2hk")
+# ⚡ 自動載入或安裝簡轉繁套件 (無須手動改 yml / requirements.txt)
+def init_opencc():
+    try:
+        from opencc import OpenCC
+        return OpenCC("s2hk")
+    except ImportError:
+        try:
+            print("📦 偵測到未安裝 opencc，正在自動安裝...", flush=True)
+            subprocess.check_call(
+                [sys.executable, "-m", "pip", "install", "-q", "opencc-python-reimplemented"]
+            )
+            from opencc import OpenCC
+            print("✅ opencc 安裝完成！", flush=True)
+            return OpenCC("s2hk")
+        except Exception as e:
+            print(f"⚠️ 自動安裝 opencc 失敗，將保留原字體: {e}", flush=True)
+            return None
+
+cc = init_opencc()
 
 def to_trad(text):
-    return cc.convert(text) if text else ""
+    if not text:
+        return ""
+    return cc.convert(text) if cc else text
 
 # ⚡ 強制鎖定 Python 執行環境為香港時間 (UTC+8)
 os.environ["TZ"] = "Asia/Hong_Kong"
@@ -260,7 +280,6 @@ def run_scraper_once():
             if any(k in status_text for k in FINISHED_KEYWORDS): continue
 
             # --- 修正區塊開始（⚡ 簡轉繁處理）---
-            # 優先嘗試透過 ID 抓取，如果失敗則從第 5 和第 7 個欄位 (tds[4] 與 tds[6]) 中直接獲取文字
             home_node = tr.find(id=f"team1_{match_id}")
             home = to_trad(home_node.text.strip() if home_node else (tds[4].text.strip() if len(tds) > 4 else ""))
             
